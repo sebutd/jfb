@@ -25,6 +25,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"/>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
 <link rel="manifest" href="site.webmanifest"/>
+<noscript><style>.leistung-bild picture{display:none;}</style></noscript>
 <link rel="preload" href="fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="fonts/edo.woff2" as="font" type="font/woff2" crossorigin/>
@@ -155,10 +156,11 @@ nav{position:sticky;top:0;z-index:100;background:var(--ink);color:#fff;}
 /* ── LEISTUNGEN ── */
 #leistungen{background:var(--stone);}
 .leistungen-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2.2rem;}
-.leistung{background:var(--paper);border-radius:.5rem;padding:1.6rem 1.5rem;display:grid;align-content:start;gap:.7rem;}
-.leistung-icon{width:48px;height:48px;border-radius:.4rem;background:var(--ink);display:grid;place-items:center;}
-.leistung-icon svg{stroke:var(--green);}
-.leistung h3{font-size:1.25rem;margin-top:.3rem;}
+.leistung{background:var(--paper);border-radius:.5rem;overflow:hidden;display:flex;flex-direction:column;}
+.leistung-bild{aspect-ratio:3/2;background:var(--lade);overflow:hidden;}
+.leistung-bild img{width:100%;height:100%;object-fit:cover;}
+.leistung-text{padding:1.3rem 1.4rem 1.5rem;display:grid;align-content:start;gap:.6rem;}
+.leistung h3{font-size:1.25rem;}
 .leistung p{color:var(--muted);font-size:.96rem;}
 
 /* ── PROJEKTE ── */
@@ -244,6 +246,9 @@ footer nav{position:static;background:none;display:flex;gap:1.2rem;}
 footer a{color:var(--muted-dark);text-decoration:none;padding:.4rem 0;}
 footer a:hover{color:var(--green);}
 
+/* ── KONTAKTLEISTE (nur Handy) ── */
+#schnellkontakt{display:none;}
+
 /* ── GROSSANSICHT (natives <dialog>) ── */
 #overlay{border:none;padding:0;background:var(--ink-2);color:#fff;border-radius:.75rem;width:min(900px,calc(100% - 2rem));max-width:none;max-height:calc(100svh - 2rem);margin:auto;overflow:hidden;}
 #overlay[open]{display:flex;flex-direction:column;}
@@ -297,6 +302,12 @@ footer a:hover{color:var(--green);}
   .mobile-menu .btn{display:flex;margin:1.5rem var(--gutter) 0;font-size:1.1rem;min-height:54px;}
   body.menu-offen{overflow:hidden;}
 
+  html{scroll-padding-bottom:84px;}
+  #schnellkontakt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--ink);padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom,0px));visibility:hidden;transform:translateY(100%);transition:transform .25s,visibility 0s .25s;}
+  #schnellkontakt.an{visibility:visible;transform:none;transition:transform .25s;}
+  #schnellkontakt .btn{padding-inline:.5rem;}
+  body.menu-offen #schnellkontakt{visibility:hidden;}
+
   #hero{height:auto;min-height:0;overflow:visible;background:var(--stone);}
   .hero-bilder{position:relative;height:min(58svh,440px);}
   .hero-schild{top:auto;bottom:4.2rem;right:.75rem;font-size:.8rem;}
@@ -311,9 +322,10 @@ footer a:hover{color:var(--green);}
 }
 @media(max-width:600px){
   .leistungen-grid,.projekte-grid{grid-template-columns:1fr;}
-  .leistung{grid-template-columns:48px 1fr;column-gap:1rem;padding:1.2rem;}
-  .leistung h3{margin-top:0;align-self:center;}
-  .leistung p{grid-column:1/-1;}
+  .leistung{flex-direction:row;}
+  .leistung-bild{flex:0 0 34%;aspect-ratio:auto;position:relative;}
+  .leistung-bild img{position:absolute;inset:0;}
+  .leistung-text{padding:1.1rem 1.1rem 1.2rem;gap:.4rem;min-width:0;}
   .fakten{gap:1.5rem;}
   .foot-in{justify-content:center;text-align:center;}
 }
@@ -387,24 +399,32 @@ footer a:hover{color:var(--green);}
     <h2>Unsere Leistungen</h2>
     <div class="leistungen-grid">
       <article class="leistung">
-        <div class="leistung-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a9 9 0 0 1 9 9c0 5-9 13-9 13S3 16 3 11a9 9 0 0 1 9-9z"/><circle cx="12" cy="11" r="3"/></svg></div>
-        <h3>Landschaftsbau</h3>
-        <p>Individuelle Gestaltung von Außenanlagen – von der Gartenplanung über Bepflanzung bis hin zu Wegen, Terrassen und Pflasterarbeiten.</p>
+        <div class="leistung-bild"><picture><source type="image/avif" data-srcset="muehlenbau/klein/5.avif 600w, muehlenbau/mittel/5.avif 900w" sizes="(min-width:1024px) 290px, (min-width:601px) 50vw, 190px"/><img data-src="muehlenbau/klein/5.webp" data-srcset="muehlenbau/klein/5.webp 600w, muehlenbau/mittel/5.webp 900w" sizes="(min-width:1024px) 290px, (min-width:601px) 50vw, 190px" alt="Angelegter Steinwall mit Durchgang unter einem neuen Holzdach" width="600" height="800" style="object-position:50% 62%" loading="lazy" decoding="async"/></picture><noscript><img src="muehlenbau/klein/5.webp" alt="Angelegter Steinwall mit Durchgang unter einem neuen Holzdach" width="600" height="800" style="object-position:50% 62%" loading="lazy"/></noscript></div>
+        <div class="leistung-text">
+          <h3>Landschaftsbau</h3>
+          <p>Individuelle Gestaltung von Außenanlagen – von der Gartenplanung über Bepflanzung bis hin zu Wegen, Terrassen und Pflasterarbeiten.</p>
+        </div>
       </article>
       <article class="leistung">
-        <div class="leistung-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
-        <h3>Straßen- und Tiefbau</h3>
-        <p>Professionelle Ausführung von Straßenbaumaßnahmen, Kanalbauarbeiten und Tiefbauprojekten für private und öffentliche Auftraggeber.</p>
+        <div class="leistung-bild"><picture><source type="image/avif" data-srcset="strassenbau/klein/5.avif 600w, strassenbau/mittel/5.avif 900w" sizes="(min-width:1024px) 290px, (min-width:601px) 50vw, 190px"/><img data-src="strassenbau/klein/5.webp" data-srcset="strassenbau/klein/5.webp 600w, strassenbau/mittel/5.webp 900w" sizes="(min-width:1024px) 290px, (min-width:601px) 50vw, 190px" alt="Straße in der Altstadt, die neu gepflastert wird" width="600" height="800" style="object-position:50% 75%" loading="lazy" decoding="async"/></picture><noscript><img src="strassenbau/klein/5.webp" alt="Straße in der Altstadt, die neu gepflastert wird" width="600" height="800" style="object-position:50% 75%" loading="lazy"/></noscript></div>
+        <div class="leistung-text">
+          <h3>Straßen- und Tiefbau</h3>
+          <p>Professionelle Ausführung von Straßenbaumaßnahmen, Kanalbauarbeiten und Tiefbauprojekten für private und öffentliche Auftraggeber.</p>
+        </div>
       </article>
       <article class="leistung">
-        <div class="leistung-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20M6 20V10l6-6 6 6v10"/><path d="M10 20v-5h4v5"/></svg></div>
-        <h3>Erdbau</h3>
-        <p>Erdarbeiten jeder Größenordnung – Aushub, Planierung, Geländemodellierung und Verfüllung mit modernen Maschinen und erfahrenem Personal.</p>
+        <div class="leistung-bild"><picture><source type="image/avif" data-srcset="muehlenbau/klein/4.avif 600w, muehlenbau/mittel/4.avif 900w" sizes="(min-width:1024px) 290px, (min-width:601px) 50vw, 190px"/><img data-src="muehlenbau/klein/4.webp" data-srcset="muehlenbau/klein/4.webp 600w, muehlenbau/mittel/4.webp 900w" sizes="(min-width:1024px) 290px, (min-width:601px) 50vw, 190px" alt="Aufgeschütteter und geformter Erdhügel" width="600" height="800" style="object-position:50% 72%" loading="lazy" decoding="async"/></picture><noscript><img src="muehlenbau/klein/4.webp" alt="Aufgeschütteter und geformter Erdhügel" width="600" height="800" style="object-position:50% 72%" loading="lazy"/></noscript></div>
+        <div class="leistung-text">
+          <h3>Erdbau</h3>
+          <p>Erdarbeiten jeder Größenordnung – Aushub, Planierung, Geländemodellierung und Verfüllung mit modernen Maschinen und erfahrenem Personal.</p>
+        </div>
       </article>
       <article class="leistung">
-        <div class="leistung-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg></div>
-        <h3>Abbruch</h3>
-        <p>Kontrollierter Rückbau und fachgerechte Entsorgung von Gebäuden, Befestigungen und Bauwerken – sicher, sauber und umweltgerecht.</p>
+        <div class="leistung-bild"><picture><source type="image/avif" data-srcset="abbruch/klein/6.avif 600w, abbruch/mittel/6.avif 900w" sizes="(min-width:1024px) 290px, (min-width:601px) 50vw, 190px"/><img data-src="abbruch/klein/6.webp" data-srcset="abbruch/klein/6.webp 600w, abbruch/mittel/6.webp 900w" sizes="(min-width:1024px) 290px, (min-width:601px) 50vw, 190px" alt="Bagger auf dem Schutt eines abgerissenen Hauses" width="600" height="800" style="object-position:50% 62%" loading="lazy" decoding="async"/></picture><noscript><img src="abbruch/klein/6.webp" alt="Bagger auf dem Schutt eines abgerissenen Hauses" width="600" height="800" style="object-position:50% 62%" loading="lazy"/></noscript></div>
+        <div class="leistung-text">
+          <h3>Abbruch</h3>
+          <p>Kontrollierter Rückbau und fachgerechte Entsorgung von Gebäuden, Befestigungen und Bauwerken – sicher, sauber und umweltgerecht.</p>
+        </div>
       </article>
     </div>
   </div>
@@ -495,6 +515,12 @@ footer a:hover{color:var(--green);}
   </div>
 </section>
 </main>
+
+<!-- KONTAKTLEISTE (nur Handy, erscheint unterhalb des Titelbereichs) -->
+<div id="schnellkontakt" role="group" aria-label="Schnell Kontakt aufnehmen">
+  <a class="btn btn-green" href="tel:+4916091847701"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12 19.79 19.79 0 0 1 1.08 3.4 2 2 0 0 1 3.05 1.25h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 16.92z"/></svg>Anrufen</a>
+  <a class="btn btn-line" href="https://wa.me/4916091847701" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>WhatsApp</a>
+</div>
 
 <!-- GROSSANSICHT -->
 <dialog id="overlay" aria-labelledby="ov-title">
@@ -677,6 +703,19 @@ document.addEventListener('keydown',e=>{
 });
 // Menü schließen, wenn das Fenster auf Desktop-Breite wächst
 matchMedia('(min-width:861px)').addEventListener('change',e=>{ if(e.matches) setMenu(false); });
+
+// ── LEISTUNGSFOTOS: erst nach dem Titelbild laden (oder sobald gescrollt wird), damit sie es nicht ausbremsen ──
+['load','scroll'].forEach(ereignis=>addEventListener(ereignis,()=>ladeFoto(document.getElementById('leistungen')),{once:true,passive:true}));
+
+// ── KONTAKTLEISTE: am Handy sichtbar, außer im Titelbereich, bei Kontakt und im Footer ──
+(function(){
+  const leiste=document.getElementById('schnellkontakt'), imBild=new Set();
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>e.isIntersecting?imBild.add(e.target):imBild.delete(e.target));
+    leiste.classList.toggle('an',!imBild.size);
+  },{rootMargin:'-20% 0px 0px'}); // was nur noch oben hinter der Kopfleiste steht, zählt nicht
+  ['#hero','#kontakt','body>footer'].forEach(q=>io.observe(document.querySelector(q)));
+})();
 
 // ── TITELBILD: wechselt alle 6 Sekunden zwischen den drei Projekten ──
 (function(){

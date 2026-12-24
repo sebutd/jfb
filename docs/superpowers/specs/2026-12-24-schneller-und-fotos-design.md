@@ -44,3 +44,5 @@ Die neue Startseite ist gut, lädt am Handy aber zu viel auf einmal: Die drei Ti
 - AVIF-Qualität 50, Farbprofil bleibt erhalten, keine Aufnahmedaten (Ort, Gerät) in den Dateien.
 - Am Handy lädt das Titelbild in der mittleren Größe. Das reicht für scharfe Darstellung und spart weitere 40 %.
 - Leistungen am Handy: Foto links, Text rechts, damit die Seite nicht länger wird.
+- Die Leistungsfotos laden erst nach dem Titelbild oder sobald gescrollt wird. Ohne diese Regel brauchte das Titelbild 3,8 s, mit ihr 1,8 s.
+- Der Pfeil ohne Ziel (erste und letzte Folie) wird ausgeblendet, weil er sonst den Torbogen auf dem Vorher-Foto verdeckt.

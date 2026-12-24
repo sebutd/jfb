@@ -33,8 +33,8 @@
 
 **Interfaces:** Produces `foto(p,nr,{alt,gross,sizes,spaeter,attr})` → `<picture>`-HTML; `ladeFoto(el)` setzt alle `data-src`/`data-srcset` unterhalb von `el`; `slider(track,…)` behandelt `track.children` als Folien.
 
-- [ ] Prüfung: alle geladenen Fotos sind `.avif`; beim ersten Laden kommt genau ein Titelbild; nach 6 s wechselt das Titelbild; Titelbild 2 blockiert → Bild 1 bleibt; ohne AVIF-Quelle lädt WebP; reduzierte Bewegung → nur ein Titelbild. Muss vorher fehlschlagen.
-- [ ] Umwandeln, `index.html` anpassen, helle Ladefläche (`--lade`), Prüfung grün, Commit
+- [x] Prüfung: alle geladenen Fotos sind `.avif`; beim ersten Laden kommt genau ein Titelbild; nach 6 s wechselt das Titelbild; Titelbild 2 blockiert → Bild 1 bleibt; ohne AVIF-Quelle lädt WebP; reduzierte Bewegung → nur ein Titelbild. Muss vorher fehlschlagen.
+- [x] Umwandeln, `index.html` anpassen, helle Ladefläche (`--lade`), Prüfung grün, Commit
 
 ### Task 2: Bestes Foto zuerst, Vorher/Nachher
 
@@ -42,25 +42,25 @@
 
 **Interfaces:** `projects[]` erhält `bilder:number[]` und optional `vorherNachher:[vorher,nachher]` statt `count`; `folien(p)` liefert die Reihenfolge für Karte und Großansicht.
 
-- [ ] Prüfung: Karte 1, Folie 1 enthält `muehlenbau/…/1` und `/8` mit „Vorher“ und „Nachher“; Karte 2 beginnt mit Foto 7, Karte 3 mit Foto 3; Großansicht öffnet auf derselben Folie wie die Karte und zählt „Bild 1 von 11“; Pfeiltasten und Escape funktionieren. Muss vorher fehlschlagen.
-- [ ] Umsetzen, Prüfung grün, Commit
+- [x] Prüfung: Karte 1, Folie 1 enthält `muehlenbau/…/1` und `/8` mit „Vorher“ und „Nachher“; Karte 2 beginnt mit Foto 7, Karte 3 mit Foto 3; Großansicht öffnet auf derselben Folie wie die Karte und zählt „Bild 1 von 11“; Pfeiltasten und Escape funktionieren. Muss vorher fehlschlagen.
+- [x] Umsetzen, Prüfung grün, Commit
 
 ### Task 3: Fotos statt Symbole bei den Leistungen
 
 **Files:** Modify `index.html`.
 
-- [ ] Prüfung: vier Karten, je ein Foto laut Spec, kein `.leistung-icon`. Muss vorher fehlschlagen.
-- [ ] Umsetzen, Bild ansehen (390, 768, 1440 px), Commit
+- [x] Prüfung: vier Karten, je ein Foto laut Spec, kein `.leistung-icon`. Muss vorher fehlschlagen.
+- [x] Umsetzen, Bild ansehen (390, 768, 1440 px), Commit
 
 ### Task 4: Kontaktleiste am Handy
 
 **Files:** Modify `index.html` (`#schnellkontakt`, Klasse `an`).
 
-- [ ] Prüfung bei 390 px: am Seitenanfang unsichtbar, bei `#projekte` sichtbar mit `tel:`- und `wa.me`-Link, bei `#kontakt`, im Footer und bei offenem Menü unsichtbar; bei 1440 px nie sichtbar. Muss vorher fehlschlagen.
-- [ ] Umsetzen, Prüfung grün, Commit
+- [x] Prüfung bei 390 px: am Seitenanfang unsichtbar, bei `#projekte` sichtbar mit `tel:`- und `wa.me`-Link, bei `#kontakt`, im Footer und bei offenem Menü unsichtbar; bei 1440 px nie sichtbar. Muss vorher fehlschlagen.
+- [x] Umsetzen, Prüfung grün, Commit
 
 ### Task 5: Gesamtprüfung
 
-- [ ] 320, 390, 768, 1024, 1440 px: kein seitliches Scrollen, keine Konsolenfehler, keine 404; ohne JavaScript nutzbar; keine fremden Hosts
-- [ ] Ladezeit neu messen, Ziel unter 2,5 s
-- [ ] `sitemap.xml`: `lastmod` der Startseite, Commit, Push auf den Arbeitszweig (nicht `main`)
+- [x] 320, 390, 768, 1024, 1440 px: kein seitliches Scrollen, keine Konsolenfehler, keine 404; ohne JavaScript nutzbar; keine fremden Hosts
+- [x] Ladezeit neu messen, Ziel unter 2,5 s
+- [x] `sitemap.xml`: `lastmod` der Startseite, Commit, Push auf den Arbeitszweig (nicht `main`)
