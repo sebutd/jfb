@@ -16,7 +16,7 @@ Die neue Startseite ist gut, lädt am Handy aber zu viel auf einmal: Die drei Ti
 
 - Farben, Texte, Schriften und Reihenfolge der Abschnitte bleiben.
 - Kein Baukastensystem, keine Build-Werkzeuge, keine aufwendigen Animationen.
-- „Über uns“ behält sein Foto, bis es ein Teamfoto gibt.
+- „Über uns“ bekommt noch kein Teamfoto; bis dahin steht dort der Firmenwagen (`strassenbau/4`).
 
 ## Was die Arbeit scheitern ließe
 
