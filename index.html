@@ -78,6 +78,7 @@
   --stone:#eeeeea;      /* Betongrau, Grundfläche */
   --paper:#fff;         /* Karten */
   --line:#dcdcd6;
+  --lade:#d3d4cd;       /* Fläche, solange ein Foto lädt */
   --text:#1b1c1a;
   --muted:#5b5d58;      /* Nebentext auf Hell */
   --muted-dark:#a3a59f; /* Nebentext auf Schwarz */
@@ -133,7 +134,7 @@ nav{position:sticky;top:0;z-index:100;background:var(--ink);color:#fff;}
 
 /* ── HERO ── */
 #hero{position:relative;padding:0;background:var(--ink);height:min(78svh,720px);min-height:520px;overflow:hidden;}
-.hero-bilder{position:absolute;inset:0;}
+.hero-bilder{position:absolute;inset:0;background:var(--lade);}
 .hero-bilder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;}
 .hero-bilder img.on{opacity:1;}
 .hero-schild{position:absolute;top:1.5rem;right:var(--gutter);display:flex;align-items:center;gap:.7rem;background:rgba(0,0,0,.72);color:#fff;padding:.45rem .6rem .45rem 1rem;border-radius:999px;font-size:.9rem;font-weight:600;z-index:2;}
@@ -165,11 +166,18 @@ nav{position:sticky;top:0;z-index:100;background:var(--ink);color:#fff;}
 .projekte-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2.2rem;}
 .projekt-card{background:var(--stone);border-radius:.5rem;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;}
 .projekt-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.12);}
-.slider-wrap{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--ink);}
+.slider-wrap{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--lade);}
 .slider-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;}
 .slider-track::-webkit-scrollbar{display:none;}
 .slider-track:focus-visible,#ov-track:focus-visible{outline-offset:-3px;}
-.slider-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;user-select:none;-webkit-user-drag:none;}
+.folie{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;}
+.folie picture{display:contents;}
+.slider-track img{width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;}
+/* Vorher und Nachher nebeneinander in einer Folie */
+.folie-vn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:3px;background:#fff;}
+.folie-vn figure{position:relative;overflow:hidden;background:var(--lade);}
+.folie-vn figcaption{position:absolute;top:.75rem;left:.75rem;background:var(--ink);color:#fff;font-size:.82rem;font-weight:600;line-height:1;padding:.4rem .7rem;border-radius:999px;}
+.folie-vn figure+figure figcaption{background:var(--green);color:#000;}
 .slide-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.6);border:none;color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.4rem;display:flex;align-items:center;justify-content:center;z-index:2;transition:background .2s;-webkit-tap-highlight-color:transparent;}
 .slide-btn:hover{background:#000;}
 .slide-prev{left:8px;} .slide-next{right:8px;}
@@ -177,7 +185,9 @@ nav{position:sticky;top:0;z-index:100;background:var(--ink);color:#fff;}
 .dots button{width:24px;height:24px;background:none;border:none;padding:0;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;}
 .dots button::before{content:'';width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 0 2px rgba(0,0,0,.6);transition:background .2s,transform .2s;}
 .dots button[aria-current="true"]::before{background:var(--green);transform:scale(1.15);}
-.slider-wrap .dots{position:absolute;bottom:4px;left:0;right:0;padding:0 8px;}
+.slider-wrap .dots{position:absolute;bottom:0;left:0;right:0;padding:1.5rem 0 4px;background:linear-gradient(transparent,rgba(0,0,0,.5));pointer-events:none;}
+.slider-wrap .dots button{pointer-events:auto;}
+.am-ende:not(:focus-visible){opacity:0;cursor:default;} /* Pfeil ohne Ziel auf der ersten/letzten Folie */
 .projekt-info{padding:1.2rem 1.3rem 1.3rem;display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;flex:1;}
 .projekt-info h3{font-size:1.2rem;}
 .projekt-info p{font-size:.95rem;color:var(--muted);}
@@ -193,7 +203,7 @@ nav{position:sticky;top:0;z-index:100;background:var(--ink);color:#fff;}
 .fakten div{display:grid;}
 .fakten strong{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;}
 .fakten span{color:var(--muted);font-size:.9rem;margin-top:.3rem;}
-.ueber-bild{border-radius:.5rem;overflow:hidden;aspect-ratio:4/3;background:var(--ink);}
+.ueber-bild{border-radius:.5rem;overflow:hidden;aspect-ratio:4/3;background:var(--lade);}
 .ueber-bild img{width:100%;height:100%;object-fit:cover;}
 
 /* ── KONTAKT ── */
@@ -241,7 +251,14 @@ footer a:hover{color:var(--green);}
 #ov-slider-wrap{position:relative;flex-shrink:1;min-height:0;background:#000;}
 #ov-track{display:flex;overflow-x:auto;height:100%;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;}
 #ov-track::-webkit-scrollbar{display:none;}
-#ov-track img{flex:0 0 100%;width:100%;height:min(70svh,800px);object-fit:contain;scroll-snap-align:start;background:#000;}
+#ov-track .folie{height:min(70svh,800px);}
+#ov-track img{width:100%;height:100%;object-fit:contain;background:#000;}
+#ov-track .folie-vn{background:#000;}
+#ov-track .folie-vn img{object-fit:cover;}
+@media(max-width:860px) and (orientation:portrait){
+  #ov-track .folie-vn{grid-template-columns:minmax(0,1fr);}
+  #ov-track .folie-vn figure+figure figcaption{top:auto;bottom:.75rem;} /* sonst unter dem Pfeil */
+}
 .ov-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.6);border:none;color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.4rem;display:flex;align-items:center;justify-content:center;z-index:2;}
 .ov-btn:hover{background:#000;}
 .ov-prev{left:10px;}.ov-next{right:10px;}
@@ -338,9 +355,13 @@ footer a:hover{color:var(--green);}
 <!-- HERO -->
 <section id="hero" aria-label="Willkommen">
   <div class="hero-bilder" id="hero-bilder">
-    <img class="on" src="muehlenbau/mittel/8.webp" srcset="muehlenbau/klein/8.webp 600w, muehlenbau/mittel/8.webp 900w, muehlenbau/8.webp 1200w" sizes="100vw" alt="Fertiger Steinweg mit Torbogen an der Mühle in Groß Stavern" data-titel="Mühlenbau · Groß Stavern" width="1200" height="1600" style="object-position:center 70%" fetchpriority="high"/>
-    <img src="strassenbau/mittel/2.webp" srcset="strassenbau/klein/2.webp 600w, strassenbau/mittel/2.webp 900w, strassenbau/2.webp 1200w" sizes="100vw" alt="Neu gepflasterte Straße in der Altstadt von Haselünne" data-titel="Straßenbau · Haselünne" width="1200" height="1600" style="object-position:center 75%" fetchpriority="low"/>
-    <img src="abbruch/mittel/5.webp" srcset="abbruch/klein/5.webp 600w, abbruch/mittel/5.webp 900w, abbruch/5.webp 1200w" sizes="100vw" alt="Bagger mit Sortiergreifer beim Abbruch eines Hauses in Meppen" data-titel="Abbruch · Meppen" width="1200" height="1600" style="object-position:center 50%" fetchpriority="low"/>
+    <!-- Bild 1 lädt sofort, 2 und 3 holt das Skript nach. 75vw: am Handy reicht die mittlere Größe -->
+    <picture><source type="image/avif" srcset="muehlenbau/klein/8.avif 600w, muehlenbau/mittel/8.avif 900w, muehlenbau/8.avif 1200w" sizes="(max-width:860px) 75vw, 100vw"/>
+      <img class="on" src="muehlenbau/mittel/8.webp" srcset="muehlenbau/klein/8.webp 600w, muehlenbau/mittel/8.webp 900w, muehlenbau/8.webp 1200w" sizes="(max-width:860px) 75vw, 100vw" alt="Fertiger Steinweg mit Torbogen an der Mühle in Groß Stavern" data-titel="Mühlenbau · Groß Stavern" width="1200" height="1600" style="object-position:center 70%" fetchpriority="high"/></picture>
+    <picture><source type="image/avif" data-srcset="strassenbau/klein/2.avif 600w, strassenbau/mittel/2.avif 900w, strassenbau/2.avif 1200w" sizes="(max-width:860px) 75vw, 100vw"/>
+      <img data-src="strassenbau/mittel/2.webp" data-srcset="strassenbau/klein/2.webp 600w, strassenbau/mittel/2.webp 900w, strassenbau/2.webp 1200w" sizes="(max-width:860px) 75vw, 100vw" alt="Neu gepflasterte Straße in der Altstadt von Haselünne" data-titel="Straßenbau · Haselünne" width="1200" height="1600" style="object-position:center 75%"/></picture>
+    <picture><source type="image/avif" data-srcset="abbruch/klein/5.avif 600w, abbruch/mittel/5.avif 900w, abbruch/5.avif 1200w" sizes="(max-width:860px) 75vw, 100vw"/>
+      <img data-src="abbruch/mittel/5.webp" data-srcset="abbruch/klein/5.webp 600w, abbruch/mittel/5.webp 900w, abbruch/5.webp 1200w" sizes="(max-width:860px) 75vw, 100vw" alt="Bagger mit Sortiergreifer beim Abbruch eines Hauses in Meppen" data-titel="Abbruch · Meppen" width="1200" height="1600" style="object-position:center 50%"/></picture>
     <div class="hero-schild" aria-hidden="true"><span id="hero-titel">Mühlenbau · Groß Stavern</span><span class="hero-punkte"><i class="on"></i><i></i><i></i></span></div>
   </div>
   <div class="hero-chips" aria-label="Leistungen">
@@ -397,9 +418,9 @@ footer a:hover{color:var(--green);}
     <div class="projekte-grid" id="projekte-grid"></div>
     <noscript>
       <div class="projekte-grid">
-        <article class="projekt-card"><img src="muehlenbau/mittel/1.webp" alt="Mühlenbau in Groß Stavern" width="900" height="1200" style="aspect-ratio:1/1;object-fit:cover;width:100%;height:auto"><div class="projekt-info"><h3>Mühlenbau in Groß Stavern</h3><p>Komplette Neugestaltung der historischen Mühle in Groß Stavern.</p></div></article>
-        <article class="projekt-card"><img src="strassenbau/mittel/1.webp" alt="Straßenbau in Haselünne" width="900" height="1200" style="aspect-ratio:1/1;object-fit:cover;width:100%;height:auto"><div class="projekt-info"><h3>Straßenbau in Haselünne</h3><p>Sanierung der historischen Straße in der Altstadt von Haselünne.</p></div></article>
-        <article class="projekt-card"><img src="abbruch/mittel/1.webp" alt="Abbruch in Meppen" width="900" height="1200" style="aspect-ratio:1/1;object-fit:cover;width:100%;height:auto"><div class="projekt-info"><h3>Abbruch in Meppen</h3><p>Abbruch und Entsorgung eines Einfamilienhauses in Meppen.</p></div></article>
+        <article class="projekt-card"><img src="muehlenbau/mittel/8.webp" alt="Mühlenbau in Groß Stavern" width="900" height="1200" style="aspect-ratio:1/1;object-fit:cover;width:100%;height:auto"><div class="projekt-info"><h3>Mühlenbau in Groß Stavern</h3><p>Komplette Neugestaltung der historischen Mühle in Groß Stavern.</p></div></article>
+        <article class="projekt-card"><img src="strassenbau/mittel/7.webp" alt="Straßenbau in Haselünne" width="900" height="1200" style="aspect-ratio:1/1;object-fit:cover;width:100%;height:auto"><div class="projekt-info"><h3>Straßenbau in Haselünne</h3><p>Sanierung der historischen Straße in der Altstadt von Haselünne.</p></div></article>
+        <article class="projekt-card"><img src="abbruch/mittel/3.webp" alt="Abbruch in Meppen" width="900" height="1200" style="aspect-ratio:1/1;object-fit:cover;width:100%;height:auto"><div class="projekt-info"><h3>Abbruch in Meppen</h3><p>Abbruch und Entsorgung eines Einfamilienhauses in Meppen.</p></div></article>
       </div>
     </noscript>
   </div>
@@ -421,7 +442,8 @@ footer a:hover{color:var(--green);}
     </div>
     <figure class="ueber-bild">
       <!-- Übergangsweise ein Projektfoto; später durch ein Teamfoto ersetzen -->
-      <img src="strassenbau/mittel/1.webp" srcset="strassenbau/klein/1.webp 600w, strassenbau/mittel/1.webp 900w, strassenbau/1.webp 1200w" sizes="(min-width:861px) 480px, 100vw" alt="Baustelle von JFB Landschaftsbau: Walze und Traktor beim Straßenbau in Haselünne" width="900" height="1200" loading="lazy"/>
+      <picture><source type="image/avif" srcset="strassenbau/klein/1.avif 600w, strassenbau/mittel/1.avif 900w, strassenbau/1.avif 1200w" sizes="(min-width:861px) 480px, 100vw"/>
+      <img src="strassenbau/mittel/1.webp" srcset="strassenbau/klein/1.webp 600w, strassenbau/mittel/1.webp 900w, strassenbau/1.webp 1200w" sizes="(min-width:861px) 480px, 100vw" alt="Baustelle von JFB Landschaftsbau: Walze und Traktor beim Straßenbau in Haselünne" width="900" height="1200" loading="lazy"/></picture>
     </figure>
   </div>
 </section>
@@ -500,41 +522,65 @@ footer a:hover{color:var(--green);}
 </footer>
 <script>
 // ── DATEN ──
-// Bilder je Projekt: <ordner>/<nr>.webp (1200×1600) und <ordner>/klein/<nr>.webp (600×800)
+// Fotos je Projekt: <ordner>/<nr> (1200×1600), <ordner>/mittel/<nr> (900×1200), <ordner>/klein/<nr> (600×800),
+// jeweils als .avif und als .webp (Ersatz für ältere Browser) – ein neues Foto braucht also alle sechs Dateien.
+// bilder: Reihenfolge der Fotos, das erste ist das Titelfoto der Karte.
+// vorherNachher: [vorher, nachher] – erscheint als erste Folie nebeneinander.
 const projects=[
-  {folder:'muehlenbau',count:10,title:'Mühlenbau in Groß Stavern',desc:'Komplette Neugestaltung der historischen Mühle in Groß Stavern.',tag:'Landschaftsbau'},
-  {folder:'strassenbau',count:8,title:'Straßenbau in Haselünne',desc:'Sanierung der historischen Straße in der Altstadt von Haselünne.',tag:'Straßenbau'},
-  {folder:'abbruch',count:8,title:'Abbruch in Meppen',desc:'Abbruch und Entsorgung eines Einfamilienhauses in Meppen.',tag:'Abbruch'}
+  {folder:'muehlenbau',vorherNachher:[1,8],bilder:[1,2,3,4,5,6,7,8,9,10],title:'Mühlenbau in Groß Stavern',desc:'Komplette Neugestaltung der historischen Mühle in Groß Stavern.',tag:'Landschaftsbau'},
+  {folder:'strassenbau',bilder:[7,1,2,3,4,5,6,8],title:'Straßenbau in Haselünne',desc:'Sanierung der historischen Straße in der Altstadt von Haselünne.',tag:'Straßenbau'},
+  {folder:'abbruch',bilder:[3,1,2,4,5,6,7,8],title:'Abbruch in Meppen',desc:'Abbruch und Entsorgung eines Einfamilienhauses in Meppen.',tag:'Abbruch'}
 ];
-// Größen: 'klein' 600×800, 'mittel' 900×1200, ohne Angabe 1200×1600
-const bild=(p,i,groesse)=>`${p.folder}/${groesse?groesse+'/':''}${i+1}.webp`;
+const folien=p=>p.vorherNachher?[p.vorherNachher,...p.bilder]:p.bilder;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ── FOTOS ──
+// gross: mittlere und volle Größe (Großansicht), sonst kleine und mittlere (Karten)
+// spaeter: noch nicht laden, das übernimmt ladeFoto()
+function foto(p,nr,{alt,sizes,gross,spaeter}){
+  const q=spaeter?'data-':'';
+  const srcset=typ=>gross
+    ?`${p.folder}/mittel/${nr}.${typ} 900w, ${p.folder}/${nr}.${typ} 1200w`
+    :`${p.folder}/klein/${nr}.${typ} 600w, ${p.folder}/mittel/${nr}.${typ} 900w`;
+  return `<picture><source type="image/avif" ${q}srcset="${srcset('avif')}" sizes="${sizes}"/><img ${q}src="${p.folder}/${gross?'':'klein/'}${nr}.webp" ${q}srcset="${srcset('webp')}" sizes="${sizes}" alt="${esc(alt)}" width="${gross?1200:600}" height="${gross?1600:800}" decoding="async"${gross?'':' loading="lazy" draggable="false"'}/></picture>`;
+}
+// Eine Folie ist ein einzelnes Foto oder ein Vorher/Nachher-Paar
+function folie(p,i,opt){
+  const alle=folien(p), f=alle[i], alt=`${p.title} – Bild ${i+1} von ${alle.length}`;
+  if(!Array.isArray(f)) return `<div class="folie">${foto(p,f,{...opt,alt})}</div>`;
+  return `<div class="folie folie-vn">${['Vorher','Nachher'].map((wort,k)=>
+    `<figure>${foto(p,f[k],{...opt,alt:`${alt}: ${wort}`})}<figcaption>${wort}</figcaption></figure>`).join('')}</div>`;
+}
+function ladeFoto(el){
+  el.querySelectorAll('[data-src],[data-srcset]').forEach(e=>{
+    if(e.dataset.srcset){e.srcset=e.dataset.srcset;delete e.dataset.srcset;}
+    if(e.dataset.src){e.src=e.dataset.src;delete e.dataset.src;}
+  });
+}
 
 // ── SLIDER (gemeinsam für Karten und Großansicht) ──
 // Aktives Bild per IntersectionObserver statt Scroll-Berechnung (kein Layout-Ruckeln)
-function slider(track,dotsBox,count,label,onChange){
+function slider(track,dotsBox,count,label,[zurueck,vor],onChange){
   let aktiv=0;
   dotsBox.innerHTML=Array.from({length:count},(_,i)=>
     `<button type="button" tabindex="-1" aria-label="Bild ${i+1} von ${count}${label?' – '+esc(label):''}"${i===0?' aria-current="true"':''}></button>`).join('');
   const dots=[...dotsBox.children];
-  const imgs=[...track.children];
-  // Bilder erst laden, wenn sie gebraucht werden (aktuelles + nächstes/vorheriges)
-  const lade=i=>{
-    const img=imgs[i]; if(!img||!img.dataset.src) return;
-    if(img.dataset.srcset) img.srcset=img.dataset.srcset;
-    img.src=img.dataset.src;
-    delete img.dataset.src; delete img.dataset.srcset;
-  };
+  const alle=[...track.children];
+  // Fotos erst laden, wenn sie gebraucht werden (aktuelle + nächste/vorherige Folie)
+  const lade=i=>alle[i]&&ladeFoto(alle[i]);
   const setze=i=>{
     aktiv=i;
     lade(i);lade(i+1);lade(i-1);
     dots.forEach((d,j)=>{ if(j===i) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); });
+    [[zurueck,i===0],[vor,i===count-1]].forEach(([knopf,ende])=>{
+      knopf.classList.toggle('am-ende',ende); knopf.setAttribute('aria-disabled',ende);
+    });
     onChange&&onChange(i);
   };
   const io=new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting) setze([...track.children].indexOf(e.target));
+    if(e.isIntersecting) setze(alle.indexOf(e.target));
   }),{root:track,threshold:.6});
-  [...track.children].forEach(img=>io.observe(img));
+  alle.forEach(f=>io.observe(f));
   const gehe=(i,sofort)=>{
     i=Math.max(0,Math.min(count-1,i));
     lade(i);
@@ -547,16 +593,15 @@ function slider(track,dotsBox,count,label,onChange){
 // ── PROJEKTKARTEN ──
 const grid=document.getElementById('projekte-grid');
 projects.forEach((p,pi)=>{
+  const anzahl=folien(p).length;
   const card=document.createElement('article');
   card.className='projekt-card';
   card.innerHTML=`
     <div class="slider-wrap">
       <div class="slider-track" tabindex="0" role="region" aria-label="Bilder: ${esc(p.title)}">
-        ${Array.from({length:p.count},(_,i)=>{
-          // nur Bild 1 und 2 sofort; die übrigen lädt der Slider beim Blättern nach
-          const q=i<2?'':'data-';
-          return `<img ${q}src="${bild(p,i,'klein')}" ${q}srcset="${bild(p,i,'klein')} 600w, ${bild(p,i,'mittel')} 900w" sizes="(min-width:1024px) 390px, (min-width:601px) 50vw, 100vw" alt="${esc(p.title)} – Bild ${i+1} von ${p.count}" loading="lazy" decoding="async" width="600" height="800" draggable="false"/>`;
-        }).join('')}
+        ${folien(p).map((_,i)=>
+          // nur die ersten beiden Folien sofort; die übrigen lädt der Slider beim Blättern nach
+          folie(p,i,{sizes:'(min-width:1024px) 390px, (min-width:601px) 50vw, 100vw',spaeter:i>1})).join('')}
       </div>
       <button class="slide-btn slide-prev" type="button" aria-label="Vorheriges Bild – ${esc(p.title)}">&#8249;</button>
       <button class="slide-btn slide-next" type="button" aria-label="Nächstes Bild – ${esc(p.title)}">&#8250;</button>
@@ -566,12 +611,13 @@ projects.forEach((p,pi)=>{
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.desc)}</p>
       <span class="projekt-tag">${esc(p.tag)}</span>
-      <button class="projekt-open" type="button">Alle ${p.count} Bilder in Großansicht ›</button>
+      <button class="projekt-open" type="button">Alle ${anzahl} Bilder in Großansicht ›</button>
     </div>`;
   grid.appendChild(card);
-  const s=slider(card.querySelector('.slider-track'),card.querySelector('.dots'),p.count,p.title);
-  card.querySelector('.slide-prev').addEventListener('click',e=>{e.stopPropagation();s.schritt(-1);});
-  card.querySelector('.slide-next').addEventListener('click',e=>{e.stopPropagation();s.schritt(1);});
+  const zurueck=card.querySelector('.slide-prev'), vor=card.querySelector('.slide-next');
+  const s=slider(card.querySelector('.slider-track'),card.querySelector('.dots'),anzahl,p.title,[zurueck,vor]);
+  zurueck.addEventListener('click',e=>{e.stopPropagation();s.schritt(-1);});
+  vor.addEventListener('click',e=>{e.stopPropagation();s.schritt(1);});
   const oeffnen=e=>{e.stopPropagation();openOverlay(pi,s.aktiv(),card.querySelector('.projekt-open'));};
   card.querySelector('.projekt-open').addEventListener('click',oeffnen);
   card.addEventListener('click',oeffnen);
@@ -585,14 +631,15 @@ function openOverlay(pi,start=0,ausloeser){
   const p=projects[pi];
   ovAusloeser=ausloeser;
   ov&&ov.stop();
-  ovTrack.innerHTML=Array.from({length:p.count},(_,i)=>
-    `<img ${Math.abs(i-start)>1?'data-':''}src="${bild(p,i)}" ${Math.abs(i-start)>1?'data-':''}srcset="${bild(p,i,'mittel')} 900w, ${bild(p,i)} 1200w" sizes="(min-width:900px) 900px, 100vw" alt="${esc(p.title)} – Bild ${i+1} von ${p.count}" width="1200" height="1600" decoding="async"/>`).join('');
+  const anzahl=folien(p).length;
+  ovTrack.innerHTML=folien(p).map((_,i)=>
+    folie(p,i,{gross:true,sizes:'(min-width:900px) 600px, 100vw',spaeter:Math.abs(i-start)>1})).join('');
   document.getElementById('ov-title').textContent=p.title;
   document.getElementById('ov-desc').textContent=p.desc;
   document.getElementById('ov-tag').textContent=p.tag;
   const zaehler=document.getElementById('ov-count');
-  ov=slider(ovTrack,document.getElementById('ov-dots'),p.count,'',i=>{zaehler.textContent=`Bild ${i+1} von ${p.count}`;});
-  zaehler.textContent=`Bild ${start+1} von ${p.count}`;
+  ov=slider(ovTrack,document.getElementById('ov-dots'),anzahl,'',[dlg.querySelector('.ov-prev'),dlg.querySelector('.ov-next')],i=>{zaehler.textContent=`Bild ${i+1} von ${anzahl}`;});
+  zaehler.textContent=`Bild ${start+1} von ${anzahl}`;
   dlg.showModal();
   ov.gehe(start,true);
 }
@@ -638,12 +685,17 @@ matchMedia('(min-width:861px)').addEventListener('change',e=>{ if(e.matches) set
   const punkte=[...document.querySelectorAll('.hero-punkte i')];
   if(bilder.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let i=0;
+  // Das jeweils nächste Bild im Voraus holen, das zweite erst, wenn die Seite fertig geladen ist
+  const holeNaechstes=()=>ladeFoto(bilder[(i+1)%bilder.length].parentElement);
+  addEventListener('load',holeNaechstes);
   setInterval(()=>{
-    if(document.hidden) return;
+    const n=(i+1)%bilder.length;
+    if(document.hidden||!bilder[n].complete||!bilder[n].naturalWidth) return; // nur auf fertig geladene Bilder wechseln
     bilder[i].classList.remove('on'); punkte[i].classList.remove('on');
-    i=(i+1)%bilder.length;
+    i=n;
     bilder[i].classList.add('on'); punkte[i].classList.add('on');
     titel.textContent=bilder[i].dataset.titel;
+    holeNaechstes();
   },6000);
 })();
 
