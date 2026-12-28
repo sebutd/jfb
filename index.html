@@ -156,7 +156,11 @@ nav{position:sticky;top:0;z-index:100;background:#000;color:#fff;}
 /* Ortszeile genau so breit wie beide Buttons zusammen: Der Text ist 24em breit, also Schriftgröße = Breite / 24.
    Ändern sich Text, Schrift oder Buttons, muss der Wert neu berechnet werden. */
 .hero-ort{color:var(--green);font-size:.9266rem;line-height:1.3;white-space:nowrap;margin-left:-.0625em;}
-.hero-logo{width:150px;height:auto;}
+.hero-logo{position:relative;width:150px;}
+.hero-logo img{width:100%;height:auto;}
+/* Solange der Bagger gräbt, liegt eine Zeichenfläche über dem Logo (Skript „BAGGER GRÄBT DAS LOGO AUS“) */
+.grabung .hero-logo img{opacity:0;}
+.hero-grabung{position:absolute;max-width:none;pointer-events:none;transition:opacity .3s;}
 .hero-block h1{font-family:var(--brand);font-weight:400;font-size:57px;line-height:1.02;letter-spacing:.02em;}
 .hero-block h1 span{display:block;}
 .nw{white-space:nowrap;}
@@ -393,7 +397,14 @@ footer a:hover{color:var(--green);}
   </div>
   <div class="hero-inner">
     <div class="hero-block">
-      <img class="hero-logo" src="icons/logo-frei.webp" alt="" width="300" height="356"/>
+      <div class="hero-logo" id="hero-logo"><img src="icons/logo-frei.webp" alt="" width="300" height="356"/></div>
+      <script>
+      // Logo verbergen, bis der Bagger es ausgegraben hat. Der Wecker zeigt es auf jeden Fall, auch wenn unten im Skript etwas schiefgeht.
+      if(/^#?(hero)?$/.test(location.hash)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        document.documentElement.classList.add('grabung');
+        var grabungWecker=setTimeout(()=>document.documentElement.classList.remove('grabung'),12000);
+      }
+      </script>
       <h1><span class="nw">Mehr als nur</span> <span class="nw">Landschaftsbau</span></h1>
       <p class="eyebrow hero-ort">Klein Berssen · Emsland · seit 2020</p>
       <div class="hero-btns">
@@ -733,7 +744,7 @@ matchMedia('(min-width:861px)').addEventListener('change',e=>{ if(e.matches) set
   addEventListener('load',holeNaechstes);
   setInterval(()=>{
     const n=(i+1)%bilder.length;
-    if(document.hidden||!bilder[n].complete||!bilder[n].naturalWidth) return; // nur auf fertig geladene Bilder wechseln
+    if(document.hidden||document.documentElement.classList.contains('grabung')||!bilder[n].complete||!bilder[n].naturalWidth) return; // nur auf fertig geladene Bilder wechseln, nicht solange der Bagger gräbt
     bilder[i].classList.remove('on'); punkte[i].classList.remove('on');
     i=n;
     bilder[i].classList.add('on'); punkte[i].classList.add('on');
@@ -764,6 +775,165 @@ document.getElementById('kontakt-form').addEventListener('submit',async function
 
 // ── JAHRESZAHL ──
 document.querySelectorAll('.jahr').forEach(el=>el.textContent=new Date().getFullYear());
+
+// ── BAGGER GRÄBT DAS LOGO AUS: einmal beim Laden, danach steht das normale Logo ──
+// Alle Maße in Punkten der Logodatei (300×356). Die Umrisse schneiden die beweglichen Teile aus der Datei;
+// ändert sich das Logo, müssen Umrisse und Gelenke neu abgenommen werden.
+// Steht ganz am Ende, damit ein Fehler hier nichts anderes auf der Seite mitreißt.
+(function(){
+  const wurzel=document.documentElement, logo=document.getElementById('hero-logo'), bild=logo.querySelector('img');
+  if(!wurzel.classList.contains('grabung')) return;
+  const hero=document.getElementById('hero'), foto=document.querySelector('#hero-bilder img');
+  const flaeche=document.createElement('canvas'), stift=flaeche.getContext('2d');
+  const RAND=36, OBEN=30, HOEHE=430;      // Platz links, über dem Logo und gesamte Höhe
+  const BODEN=211;                        // Oberkante der Erde = Unterkante der Ketten
+  const teil=(...p)=>new Path2D('M'+p.join(' ')+'Z');
+  const koerper=teil(170,115,176,115,176,126,186,126,188,149,209,149,210,132,213,117,263,115,269,130,277,130,280,140,293,149,293,175,243,182,286,183,294,192,294,199,288,200,262,190,242,203,218,212,147,209,147,194,160,185,168,184,168,176,176,176,170,162);
+  const ausleger=teil(129,31,148,17,153,18,166,27,182,50,192,66,206,86,210,100,214,120,214,149,203,154,186,154,184,128,176,128,175,108,163,95,148,81,124,60,135,50,130,45);
+  const stiel=teil(60,67,66,46,71,38,79,36,114,3,131,9,152,7,153,13,149,15,148,28,142,30,129,31,129,46,137,50,127,62,106,77,103,72,99,74,95,72,84,57,76,54,71,51,66,67);
+  const schaufel=teil(2,105,3,92,10,80,24,70,40,63,60,62,73,62,74,56,81,56,83,68,93,75,99,75,105,82,108,76,113,78,109,100,112,125,122,162,112,161,110,168,95,165,91,171,76,168,73,174,60,168,55,180,43,175,23,149,6,124,2,110);
+  // Gelenke: Fuß des Auslegers, Ellbogen, Schaufel
+  const P=[195,148], E=[139,30], K=[88,66];
+  const L1=Math.hypot(E[0]-P[0],E[1]-P[1]), L2=Math.hypot(K[0]-E[0],K[1]-E[1]);
+  const W1=Math.atan2(E[1]-P[1],E[0]-P[0]), W2=Math.atan2(K[1]-E[1],K[0]-E[0]);
+
+  // Ablauf: Sekunde, Bagger nach rechts verschoben um, Schaufelgelenk x und y, Schaufel gedreht (Grad, + = offen), Füllung der Schaufel
+  let ablauf, dauer;
+  function plane(start){
+    ablauf=[[0,start,80,62,-8,0],[1.05,205,66,74,14,0]];
+    [174,83,0].forEach((x,n)=>{                       // B, F, J
+      const t=1.3+n*.95;
+      ablauf.push([t,x,54,140,22,0],[t+.2,x,54,214,14,.2],[t+.45,x,92,233,-14,.8],[t+.66,x,98,140,-34,1]);
+    });
+    ablauf.push([4.2,0,94,76,-18,.7],[4.75,0,...K,0,0]);
+    dauer=4.75;
+  }
+  // weiche Kurve durch die Stationen, ohne über sie hinauszuschießen
+  function stand(t){
+    let i=0; while(i<ablauf.length-2&&t>ablauf[i+1][0]) i++;
+    const a=ablauf[i], b=ablauf[i+1], v=ablauf[i-1], n=ablauf[i+2], d=b[0]-a[0], u=Math.min(1,Math.max(0,(t-a[0])/d));
+    const steigung=(l,m,r,k)=>{ if(!l||!r) return 0; const s1=(m[k]-l[k])/(m[0]-l[0]), s2=(r[k]-m[k])/(r[0]-m[0]); return s1*s2<=0?0:2*s1*s2/(s1+s2); };
+    return a.slice(1).map((_,j)=>{ const k=j+1, m0=steigung(v,a,b,k)*d, m1=steigung(a,b,n,k)*d, u2=u*u, u3=u2*u;
+      return (2*u3-3*u2+1)*a[k]+(u3-2*u2+u)*m0+(3*u2-2*u3)*b[k]+(u3-u2)*m1; });
+  }
+  // Winkel von Ausleger und Stiel so, dass das Schaufelgelenk bei (x,y) liegt
+  function arm(x,y){
+    const dx=x-P[0], dy=y-P[1], d=Math.min(L1+L2-.01,Math.hypot(dx,dy));
+    const w=Math.atan2(dy,dx)+Math.acos((L1*L1+d*d-L2*L2)/(2*L1*d));
+    const ex=P[0]+L1*Math.cos(w), ey=P[1]+L1*Math.sin(w);
+    return {ausleger:w-W1,ex,ey,stiel:Math.atan2(y-ey,x-ex)-W2};
+  }
+
+  let m, grund, erde, erdstift, heroBreite, t=0, vorher, schaufelAlt, fertig=false;
+  const krumen=[], zufall=(a,b)=>a+Math.random()*(b-a), braun=['#3b2616','#52361f','#6b482a','#8a6239'];
+
+  function aufbau(){
+    const l=logo.getBoundingClientRect(), h=hero.getBoundingClientRect(), dichte=Math.min(3,devicePixelRatio||1), px=l.width/300;
+    heroBreite=h.width; m=px*dichte;
+    // Lage auf ganze Bildpunkte runden, damit der Übergang ins echte Logo nicht springt
+    const links=Math.floor(Math.min(RAND*px,l.left-h.left)*dichte), oben=Math.round(OBEN*m);
+    flaeche.className='hero-grabung'; flaeche.setAttribute('aria-hidden','true');
+    flaeche.width=links+Math.round((h.right-l.left)*dichte); flaeche.height=Math.round(HOEHE*m);
+    Object.assign(flaeche.style,{left:-links/dichte+'px',top:-oben/dichte+'px',width:flaeche.width/dichte+'px',height:flaeche.height/dichte+'px'});
+    grund=s=>s.setTransform(m,0,0,m,links,oben);      // Logopunkte → Bildpunkte
+    stift.imageSmoothingQuality='high';               // erst nach dem Setzen der Größe, die setzt alles zurück
+    plane((flaeche.width-links)/m+10);
+    erde=document.createElement('canvas'); erde.width=flaeche.width; erde.height=flaeche.height; erdstift=erde.getContext('2d');
+    maleErde(); logo.append(flaeche);
+  }
+
+  function maleErde(){
+    // Hügel über dem Schriftzug, der nach rechts flach ausläuft: Darauf steht der Bagger beim ersten Graben
+    const s=erdstift, form=new Path2D(), ENDE=500;
+    grund(s);
+    form.moveTo(-14,BODEN+58);
+    for(let x=-8;x<20;x+=5) form.lineTo(x,BODEN+42-(x+8)*1.5+zufall(-3,3));
+    for(let x=20;x<ENDE;x+=7) form.lineTo(x,BODEN+zufall(-3,3));
+    for(let x=ENDE;x>290;x-=7){ const u=(ENDE-x)/(ENDE-290); form.lineTo(x,BODEN+4+144*u*u*(3-2*u)+zufall(-4,4)); }
+    for(let x=290;x>10;x-=7) form.lineTo(x,357+zufall(-5,4));
+    for(let y=350;y>BODEN+60;y-=8) form.lineTo(-10+(y-BODEN)*.12+zufall(-4,4),y);
+    form.closePath();
+    const v=s.createLinearGradient(0,BODEN,0,356); v.addColorStop(0,'#6b482a'); v.addColorStop(.2,'#52361f'); v.addColorStop(1,'#33200f');
+    s.fillStyle=v; s.fill(form);
+    s.save(); s.clip(form);
+    for(let i=0;i<900;i++){                             // Krümel und Steinchen
+      s.globalAlpha=zufall(.25,.8); s.fillStyle=braun[i%4];
+      const g=zufall(.7,3);
+      s.beginPath(); s.ellipse(zufall(-14,ENDE),zufall(BODEN-4,358),g*zufall(1,2.4),g*.75,zufall(-.5,.5),0,7); s.fill();
+    }
+    s.restore();
+  }
+
+  function zeichneTeil(pfad,winkel,gx,gy,zx,zy,x,deckung,fuellung){
+    const s=stift; s.save(); s.translate(x+zx,zy); s.rotate(winkel); s.translate(-gx,-gy);
+    s.globalAlpha=deckung; s.fillStyle='#000'; s.fill(pfad); s.globalAlpha=1;
+    s.clip(pfad);
+    if(fuellung>.02){ s.globalAlpha=Math.min(1,fuellung*1.3); s.fillStyle='#52361f'; s.beginPath(); s.ellipse(62,150-fuellung*30,60,44,.1,0,7); s.fill(); s.globalAlpha=1; }
+    s.drawImage(bild,0,0,300,356); s.restore();
+  }
+
+  function schritt(dt){
+    t+=dt;
+    const [x,kx,ky,grad]=stand(t), w=grad*Math.PI/180, c=Math.cos(w), n=Math.sin(w);
+    const zu=(px,py)=>[x+kx+(px-K[0])*c-(py-K[1])*n, ky+(px-K[0])*n+(py-K[1])*c];
+    // Erde dort wegnehmen, wo die Schaufel gerade durchgeht
+    const spitze=zu(62,165);
+    if(spitze[1]>BODEN&&t>1.1&&t<4.2){
+      erdstift.save(); erdstift.globalCompositeOperation='destination-out';
+      grund(erdstift); erdstift.translate(x+kx,ky); erdstift.rotate(w); erdstift.translate(-K[0],-K[1]);
+      erdstift.lineWidth=9; erdstift.lineJoin='round'; erdstift.fill(schaufel); erdstift.stroke(schaufel); erdstift.restore();
+      const tempo=schaufelAlt?[(spitze[0]-schaufelAlt[0])/dt,(spitze[1]-schaufelAlt[1])/dt]:[0,0];
+      for(let i=0;i<2;i++){ const [kxx,kyy]=zu(zufall(20,118),zufall(130,170));
+        if(kyy>BODEN-6) krumen.push({x:kxx,y:Math.min(kyy,350),vx:tempo[0]*.25+zufall(-70,70),vy:-zufall(60,260),g:zufall(1.2,4.2),f:braun[Math.random()*4|0],a:1}); }
+    }
+    schaufelAlt=spitze;
+    krumen.forEach(k=>{ k.vy+=900*dt; k.x+=k.vx*dt; k.y+=k.vy*dt; k.a-=dt*1.5; });
+    for(let i=krumen.length;i--;) if(krumen[i].a<=0) krumen.splice(i,1);
+  }
+
+  const teilweise=(t,ab,lang)=>Math.min(1,Math.max(0,(t-ab)/lang));
+  function zeichne(){
+    const [x,kx,ky,grad,voll]=stand(t), a=arm(kx,ky), ende=1-teilweise(t,dauer-.45,.45), rest=teilweise(t,3.7,.6);
+    const s=stift; s.setTransform(1,0,0,1,0,0); s.clearRect(0,0,flaeche.width,flaeche.height); grund(s);
+    s.save(); s.beginPath(); s.rect(0,BODEN+1,300,356); s.clip(); s.drawImage(bild,0,0,300,356); s.restore();
+    s.save(); s.setTransform(1,0,0,1,0,0); s.globalAlpha=1-rest; s.drawImage(erde,0,rest*rest*26*m); s.restore();
+    zeichneTeil(schaufel,grad*Math.PI/180,...K,kx,ky,x,ende,voll);
+    zeichneTeil(stiel,a.stiel,...E,a.ex,a.ey,x,ende);
+    zeichneTeil(ausleger,a.ausleger,...P,...P,x,ende);
+    zeichneTeil(koerper,0,0,0,0,0,x,ende);
+    krumen.forEach(k=>{ s.globalAlpha=Math.min(1,k.a*2); s.fillStyle=k.f; s.beginPath(); s.arc(k.x,k.y,k.g,0,7); s.fill(); }); s.globalAlpha=1;
+  }
+
+  function schluss(sofort){
+    if(fertig) return; fertig=true;
+    clearTimeout(grabungWecker); beobachter.disconnect();
+    wurzel.classList.remove('grabung');               // das echte Logo liegt jetzt deckungsgleich darunter
+    flaeche.style.opacity=0;
+    setTimeout(()=>flaeche.remove(),sofort?0:300);
+  }
+  function bildlauf(jetzt){
+    if(fertig) return;
+    // Im Hintergrund-Tab steht die Zeit; lange Pausen und Ruckler zählen höchstens 50 ms
+    let rest=vorher===undefined?0:Math.min(.05,(jetzt-vorher)/1000); vorher=jetzt;
+    try{
+      for(;rest>1e-4;rest-=1/120) schritt(Math.min(rest,1/120));
+      if(t>=dauer) return schluss();
+      zeichne();
+    }catch{ return schluss(true); }                   // lieber gleich das fertige Logo als gar keins
+    requestAnimationFrame(bildlauf);
+  }
+  const beobachter=new ResizeObserver(()=>{ if(heroBreite&&Math.abs(hero.getBoundingClientRect().width-heroBreite)>1) schluss(true); });
+
+  const geladen=b=>new Promise(r=>{ if(b.complete) r(); else ['load','error'].forEach(e=>b.addEventListener(e,r,{once:true})); });
+  aufbau(); beobachter.observe(hero);
+  stift.drawImage(erde,0,0);                          // bis es losgeht, liegt nur die Erde da
+  bild.decode().then(()=>Promise.race([geladen(foto),new Promise(r=>setTimeout(r,4000))])).then(()=>{
+    // Logo kam erst nach dem Wecker, oder es ist schon weitergescrollt: gleich das fertige Logo zeigen
+    if(!wurzel.classList.contains('grabung')||hero.getBoundingClientRect().bottom<100) return schluss(true);
+    clearTimeout(grabungWecker);
+    requestAnimationFrame(bildlauf);
+  }).catch(()=>schluss(true));
+})();
 </script>
 </body>
 </html>
