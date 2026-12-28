@@ -315,7 +315,7 @@ footer a:hover{color:var(--green);}
   /* --foto: so viel Foto bleibt über dem Text frei; auf niedrigen Displays weniger, damit die Buttons noch zu sehen sind */
   #hero{--foto:clamp(10rem,36svh,16rem);height:auto;min-height:0;}
   .hero-bilder::after{background:linear-gradient(transparent calc(var(--foto)*.33),rgba(0,0,0,.72) calc(var(--foto)*.96),rgba(0,0,0,.9));}
-  .hero-schild{top:.75rem;right:.75rem;font-size:.8rem;}
+  .hero-schild{top:.75rem;right:.75rem;max-width:calc(100% - 1.5rem);font-size:.8rem;line-height:1.35;}
   .hero-inner{height:auto;}
   .hero-block{container-type:inline-size;grid-template-columns:minmax(0,1fr);flex:1;min-width:0;padding:var(--foto) 0 1.7rem;gap:1rem;}
   .hero-logo{width:112px;}
@@ -376,12 +376,12 @@ footer a:hover{color:var(--green);}
   <div class="hero-bilder" id="hero-bilder">
     <!-- Bild 1 lädt sofort, 2 und 3 holt das Skript nach. 75vw: am Handy reicht die mittlere Größe -->
     <picture><source type="image/avif" srcset="muehlenbau/klein/8.avif 600w, muehlenbau/mittel/8.avif 900w, muehlenbau/8.avif 1200w" sizes="(max-width:860px) 75vw, 100vw"/>
-      <img class="on" src="muehlenbau/mittel/8.webp" srcset="muehlenbau/klein/8.webp 600w, muehlenbau/mittel/8.webp 900w, muehlenbau/8.webp 1200w" sizes="(max-width:860px) 75vw, 100vw" alt="Fertiger Steinweg mit Torbogen an der Mühle in Groß Stavern" data-titel="Mühlenbau · Groß Stavern" width="1200" height="1600" style="object-position:center 70%" fetchpriority="high"/></picture>
+      <img class="on" src="muehlenbau/mittel/8.webp" srcset="muehlenbau/klein/8.webp 600w, muehlenbau/mittel/8.webp 900w, muehlenbau/8.webp 1200w" sizes="(max-width:860px) 75vw, 100vw" alt="Restaurierte Mühlenruine in Groß Stavern mit Torbogen und gepflastertem Weg" data-titel="Restaurierung Mühlenruine · Groß&nbsp;Stavern" width="1200" height="1600" style="object-position:center 70%" fetchpriority="high"/></picture>
     <picture><source type="image/avif" data-srcset="strassenbau/klein/2.avif 600w, strassenbau/mittel/2.avif 900w, strassenbau/2.avif 1200w" sizes="(max-width:860px) 75vw, 100vw"/>
       <img data-src="strassenbau/mittel/2.webp" data-srcset="strassenbau/klein/2.webp 600w, strassenbau/mittel/2.webp 900w, strassenbau/2.webp 1200w" sizes="(max-width:860px) 75vw, 100vw" alt="Neu gepflasterte Straße in der Altstadt von Haselünne" data-titel="Straßenbau · Haselünne" width="1200" height="1600" style="object-position:center 75%"/></picture>
     <picture><source type="image/avif" data-srcset="abbruch/klein/5.avif 600w, abbruch/mittel/5.avif 900w, abbruch/5.avif 1200w" sizes="(max-width:860px) 75vw, 100vw"/>
       <img data-src="abbruch/mittel/5.webp" data-srcset="abbruch/klein/5.webp 600w, abbruch/mittel/5.webp 900w, abbruch/5.webp 1200w" sizes="(max-width:860px) 75vw, 100vw" alt="Bagger mit Sortiergreifer beim Abbruch eines Hauses in Meppen" data-titel="Abbruch · Meppen" width="1200" height="1600" style="object-position:center 50%"/></picture>
-    <div class="hero-schild" aria-hidden="true"><span id="hero-titel">Mühlenbau · Groß Stavern</span><span class="hero-punkte"><i class="on"></i><i></i><i></i></span></div>
+    <div class="hero-schild" aria-hidden="true"><span id="hero-titel">Restaurierung Mühlenruine · Groß&nbsp;Stavern</span><span class="hero-punkte"><i class="on"></i><i></i><i></i></span></div>
   </div>
   <div class="hero-chips" aria-label="Leistungen">
     <a href="#leistungen">Landschaftsbau</a><a href="#leistungen">Straßenbau</a><a href="#leistungen">Erdbau</a><a href="#leistungen">Abbruch</a>
@@ -402,7 +402,6 @@ footer a:hover{color:var(--green);}
 <!-- LEISTUNGEN -->
 <section id="leistungen">
   <div class="wrap">
-    <span class="eyebrow">Was wir tun</span>
     <h2>Unsere Leistungen</h2>
     <div class="leistungen-grid">
       <article class="leistung">
@@ -420,7 +419,7 @@ footer a:hover{color:var(--green);}
         </div>
       </article>
       <article class="leistung">
-        <div class="leistung-bild"><picture><source type="image/avif" data-srcset="muehlenbau/klein/4.avif 600w, muehlenbau/mittel/4.avif 900w" sizes="(min-width:1024px) 290px, (min-width:601px) 50vw, 190px"/><img data-src="muehlenbau/klein/4.webp" data-srcset="muehlenbau/klein/4.webp 600w, muehlenbau/mittel/4.webp 900w" sizes="(min-width:1024px) 290px, (min-width:601px) 50vw, 190px" alt="Aufgeschütteter und geformter Erdhügel" width="600" height="800" style="object-position:50% 72%" loading="lazy" decoding="async"/></picture><noscript><img src="muehlenbau/klein/4.webp" alt="Aufgeschütteter und geformter Erdhügel" width="600" height="800" style="object-position:50% 72%" loading="lazy"/></noscript></div>
+        <div class="leistung-bild"><picture><source type="image/avif" data-srcset="erdbau/klein/1.avif 600w, erdbau/mittel/1.avif 900w" sizes="(min-width:1024px) 290px, (min-width:601px) 50vw, 330px"/><img data-src="erdbau/klein/1.webp" data-srcset="erdbau/klein/1.webp 600w, erdbau/mittel/1.webp 900w" sizes="(min-width:1024px) 290px, (min-width:601px) 50vw, 330px" alt="Bagger und Radlader beim Bodenaushub auf einem großen Baufeld" width="600" height="400" style="object-position:22% 50%" loading="lazy" decoding="async"/></picture><noscript><img src="erdbau/klein/1.webp" alt="Bagger und Radlader beim Bodenaushub auf einem großen Baufeld" width="600" height="400" style="object-position:22% 50%" loading="lazy"/></noscript></div>
         <div class="leistung-text">
           <h3>Erdbau</h3>
           <p>Erdarbeiten jeder Größenordnung – Aushub, Planierung, Geländemodellierung und Verfüllung mit modernen Maschinen und erfahrenem Personal.</p>
@@ -445,7 +444,7 @@ footer a:hover{color:var(--green);}
     <div class="projekte-grid" id="projekte-grid"></div>
     <noscript>
       <div class="projekte-grid">
-        <article class="projekt-card"><img src="muehlenbau/mittel/8.webp" alt="Mühlenbau in Groß Stavern" width="900" height="1200" style="aspect-ratio:1/1;object-fit:cover;width:100%;height:auto"><div class="projekt-info"><h3>Mühlenbau in Groß Stavern</h3><p>Komplette Neugestaltung der historischen Mühle in Groß Stavern.</p></div></article>
+        <article class="projekt-card"><img src="muehlenbau/mittel/8.webp" alt="Mühlenruine in Groß Stavern" width="900" height="1200" style="aspect-ratio:1/1;object-fit:cover;width:100%;height:auto"><div class="projekt-info"><h3>Mühlenruine in Groß Stavern</h3><p>Restaurierung der historischen Mühlenruine in Groß Stavern.</p></div></article>
         <article class="projekt-card"><img src="strassenbau/mittel/7.webp" alt="Straßenbau in Haselünne" width="900" height="1200" style="aspect-ratio:1/1;object-fit:cover;width:100%;height:auto"><div class="projekt-info"><h3>Straßenbau in Haselünne</h3><p>Sanierung der historischen Straße in der Altstadt von Haselünne.</p></div></article>
         <article class="projekt-card"><img src="abbruch/mittel/3.webp" alt="Abbruch in Meppen" width="900" height="1200" style="aspect-ratio:1/1;object-fit:cover;width:100%;height:auto"><div class="projekt-info"><h3>Abbruch in Meppen</h3><p>Abbruch und Entsorgung eines Einfamilienhauses in Meppen.</p></div></article>
       </div>
@@ -560,7 +559,7 @@ footer a:hover{color:var(--green);}
 // bilder: Reihenfolge der Fotos, das erste ist das Titelfoto der Karte.
 // vorherNachher: [vorher, nachher] – erscheint als erste Folie nebeneinander.
 const projects=[
-  {folder:'muehlenbau',vorherNachher:[1,8],bilder:[1,2,3,4,5,6,7,8,9,10],title:'Mühlenbau in Groß Stavern',desc:'Komplette Neugestaltung der historischen Mühle in Groß Stavern.',tag:'Landschaftsbau'},
+  {folder:'muehlenbau',vorherNachher:[1,8],bilder:[1,2,3,4,5,6,7,8,9,10],title:'Mühlenruine in Groß Stavern',desc:'Restaurierung der historischen Mühlenruine in Groß Stavern.',tag:'Landschaftsbau'},
   {folder:'strassenbau',bilder:[7,1,2,3,4,5,6,8],title:'Straßenbau in Haselünne',desc:'Sanierung der historischen Straße in der Altstadt von Haselünne.',tag:'Straßenbau'},
   {folder:'abbruch',bilder:[3,1,2,4,5,6,7,8],title:'Abbruch in Meppen',desc:'Abbruch und Entsorgung eines Einfamilienhauses in Meppen.',tag:'Abbruch'}
 ];
