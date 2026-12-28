@@ -149,7 +149,9 @@ nav{position:sticky;top:0;z-index:100;background:#000;color:#fff;}
 .hero-chips a:hover{background:var(--green);}
 .hero-inner{position:relative;pointer-events:none;height:100%;max-width:var(--wrap);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter);display:flex;align-items:flex-end;}
 .hero-block{pointer-events:auto;color:#fff;padding:2.6rem 0 2.4rem;display:grid;justify-items:start;gap:1.3rem;z-index:2;}
-.hero-block .eyebrow{color:var(--green);}
+/* Ortszeile genau so breit wie beide Buttons zusammen: Der Text ist 24em breit, also Schriftgröße = Breite / 24.
+   Ändern sich Text, Schrift oder Buttons, muss der Wert neu berechnet werden. */
+.hero-ort{color:var(--green);font-size:.9266rem;line-height:1.3;white-space:nowrap;margin-left:-.0625em;}
 .hero-logo{width:150px;height:auto;}
 .hero-block h1{font-family:var(--brand);font-weight:400;font-size:57px;line-height:1.02;letter-spacing:.02em;}
 .hero-block h1 span{display:block;}
@@ -315,10 +317,11 @@ footer a:hover{color:var(--green);}
   .hero-bilder::after{background:linear-gradient(transparent calc(var(--foto)*.33),rgba(0,0,0,.72) calc(var(--foto)*.96),rgba(0,0,0,.9));}
   .hero-schild{top:.75rem;right:.75rem;font-size:.8rem;}
   .hero-inner{height:auto;}
-  .hero-block{flex:1;min-width:0;padding:var(--foto) 0 1.7rem;gap:1rem;}
+  .hero-block{container-type:inline-size;grid-template-columns:minmax(0,1fr);flex:1;min-width:0;padding:var(--foto) 0 1.7rem;gap:1rem;}
   .hero-logo{width:112px;}
   .hero-block h1{font-size:clamp(24px,9.3vw,44px);}
   .hero-btns{gap:.6rem;width:100%;max-width:28rem;}
+  .hero-ort{font-size:calc(min(100vw - 2*var(--gutter),28rem)/24);font-size:calc(min(100cqw,28rem)/24);} /* erste Angabe für ältere Browser */
   .hero-btns .btn{flex:1 1 auto;padding-inline:.7rem;}
   .ueber-grid,.kontakt-grid{grid-template-columns:1fr;gap:2rem;}
   .ueber-bild{order:-1;}
@@ -385,13 +388,13 @@ footer a:hover{color:var(--green);}
   </div>
   <div class="hero-inner">
     <div class="hero-block">
-      <span class="eyebrow">Klein Berssen · Emsland · seit 2020</span>
       <img class="hero-logo" src="icons/logo-frei.webp" alt="" width="300" height="356"/>
       <h1><span class="nw">Mehr als nur</span> <span class="nw">Landschaftsbau</span></h1>
       <div class="hero-btns">
         <a href="#kontakt" class="btn btn-green">Projekt anfragen</a>
         <a href="#projekte" class="btn btn-line">Unsere Arbeiten</a>
       </div>
+      <p class="eyebrow hero-ort">Klein Berssen · Emsland · seit 2020</p>
     </div>
   </div>
 </section>
