@@ -1,16 +1,16 @@
-/* Gemeinsame Gestaltung für Impressum, Datenschutzerklärung und 404 – passend zur hellen Startseite */
+/* Gemeinsame Gestaltung für Impressum, Datenschutzerklärung und 404 – schwarz wie die Startseite */
 @font-face{font-family:'Edo';src:url('fonts/edo.woff2') format('woff2');font-display:swap;}
 @font-face{font-family:'Archivo';src:url('fonts/archivo-800.woff2') format('woff2');font-weight:800;font-display:swap;}
 @font-face{font-family:'Archivo';src:url('fonts/archivo-700.woff2') format('woff2');font-weight:700;font-display:swap;}
 @font-face{font-family:'Inter';src:url('fonts/inter-400.woff2') format('woff2');font-weight:400;font-display:swap;}
 @font-face{font-family:'Inter';src:url('fonts/inter-600.woff2') format('woff2');font-weight:600;font-display:swap;}
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{--ink:#0b0b0b;--stone:#eeeeea;--paper:#fff;--text:#1b1c1a;--muted:#5b5d58;--muted-dark:#a3a59f;--green:#3fd23a;--green-text:#237a21;}
-html{font-size:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:96px;}
+:root{--grund:#000;--karte:#121212;--kante:#242424;--titel:#fff;--text:#d3d5cf;--muted:#a9aba5;--muted-dark:#a3a59f;--green:#3fd23a;}
+html{color-scheme:dark;font-size:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:96px;}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
-body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--stone);color:var(--text);}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--grund);color:var(--text);}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px;}
-a{color:var(--green-text);}
+a{color:var(--green);}
 /* Kopf: reines Schwarz wie der Hintergrund des Icons, sonst sieht man dessen Kasten */
 nav{position:sticky;top:0;background:#000;padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;z-index:10;}
 .nav-logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;min-width:0;}
@@ -20,20 +20,20 @@ nav{position:sticky;top:0;background:#000;padding:.75rem 1.5rem;display:flex;ali
 .nav-logo small{font-size:inherit;}
 .zurueck{color:#fff;font-size:.9rem;font-weight:600;text-decoration:none;white-space:nowrap;display:inline-block;padding:.65rem 0;}
 .zurueck:hover{color:var(--green);}
-main{max-width:760px;margin:2.5rem auto 4rem;padding:2.5rem 2rem 3rem;background:var(--paper);border-radius:.5rem;}
-h1{font-family:'Archivo','Arial Narrow',sans-serif;font-weight:800;color:var(--ink);font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.1;margin-bottom:1.5rem;}
-h2{font-family:'Archivo','Arial Narrow',sans-serif;font-weight:700;color:var(--ink);font-size:1.2rem;margin:2rem 0 .5rem;}
-h3{color:var(--ink);font-size:1rem;margin:1.25rem 0 .4rem;}
+main{max-width:760px;margin:2.5rem auto 4rem;padding:2.5rem 2rem 3rem;background:var(--karte);border:1px solid var(--kante);border-radius:.5rem;}
+h1{font-family:'Archivo','Arial Narrow',sans-serif;font-weight:800;color:var(--titel);font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.1;margin-bottom:1.5rem;}
+h2{font-family:'Archivo','Arial Narrow',sans-serif;font-weight:700;color:var(--titel);font-size:1.2rem;margin:2rem 0 .5rem;}
+h3{color:var(--titel);font-size:1rem;margin:1.25rem 0 .4rem;}
 p,li{font-size:.95rem;line-height:1.8;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:10 4 4;overflow-wrap:break-word;}
 p+p{margin-top:.6rem;}
 ul{padding-left:1.25rem;margin:.4rem 0;}
-strong{color:var(--ink);}
-.hinweis{background:var(--stone);border-left:4px solid var(--ink);padding:1rem 1.25rem;border-radius:.35rem;margin-top:.75rem;}
+strong{color:var(--titel);}
+.hinweis{background:#1c1c1c;border-left:4px solid var(--green);padding:1rem 1.25rem;border-radius:.35rem;margin-top:.75rem;}
 footer{background:#000;color:var(--muted-dark);text-align:center;padding:1.75rem 1.5rem;font-size:.85rem;}
 footer a{color:var(--muted-dark);text-decoration:none;margin:0 .4rem;display:inline-block;padding:.25rem 0;}
 footer a:hover{color:var(--green);}
 @media(max-width:800px){
-  main{margin:0;border-radius:0;padding:2rem 1.25rem 3rem;}
+  main{margin:0;border:0;border-radius:0;background:var(--grund);padding:2rem 1.25rem 3rem;}
 }
 @media(max-width:600px){
   nav{padding:.6rem 1.25rem;}
