@@ -209,10 +209,6 @@ nav{position:sticky;top:0;z-index:100;background:#000;color:#fff;}
 #ueber{background:var(--stone);}
 .ueber-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3.5rem;align-items:center;}
 .ueber-text p{margin-top:1rem;font-size:1.05rem;max-width:60ch;}
-.fakten{display:flex;flex-wrap:wrap;gap:2.2rem;margin-top:2rem;padding-top:1.5rem;border-top:2px solid var(--ink);}
-.fakten div{display:grid;}
-.fakten strong{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;}
-.fakten span{color:var(--muted);font-size:.9rem;margin-top:.3rem;}
 .ueber-bild{border-radius:.5rem;overflow:hidden;aspect-ratio:4/3;background:var(--lade);}
 .ueber-bild img{width:100%;height:100%;object-fit:cover;}
 
@@ -338,7 +334,6 @@ footer a:hover{color:var(--green);}
   .leistung-bild{flex:0 0 34%;aspect-ratio:auto;position:relative;}
   .leistung-bild img{position:absolute;inset:0;}
   .leistung-text{padding:1.1rem 1.1rem 1.2rem;gap:.4rem;min-width:0;}
-  .fakten{gap:1.5rem;}
   .foot-in{justify-content:center;text-align:center;}
 }
 @media(max-width:350px){
@@ -448,7 +443,6 @@ footer a:hover{color:var(--green);}
 <!-- PROJEKTE -->
 <section id="projekte">
   <div class="wrap">
-    <span class="eyebrow">Referenzen</span>
     <h2>Ausgewählte Projekte</h2>
     <div class="projekte-grid" id="projekte-grid"></div>
     <noscript>
@@ -465,15 +459,9 @@ footer a:hover{color:var(--green);}
 <section id="ueber">
   <div class="wrap ueber-grid">
     <div class="ueber-text">
-      <span class="eyebrow">Über uns</span>
       <h2>Mit Leidenschaft gebaut seit 2020</h2>
       <p>JFB Landschaftsbau wurde 2020 gegründet und ist seitdem stetig gewachsen. Mit einem engagierten und erfahrenen Team übernehmen wir Projekte rund um Landschaftsbau, Straßen- und Tiefbau, Erdbau sowie Abbrucharbeiten.</p>
       <p>Egal ob privater Garten, öffentliche Verkehrsfläche oder industrielles Gelände – wir setzen jedes Projekt mit dem gleichen Anspruch um: sauber, zuverlässig und termingerecht.</p>
-      <div class="fakten">
-        <div><strong>2020</strong><span>gegründet</span></div>
-        <div><strong>4</strong><span>Leistungsbereiche</span></div>
-        <div><strong>Emsland</strong><span>und Umgebung</span></div>
-      </div>
     </div>
     <figure class="ueber-bild">
       <!-- Übergangsweise der Firmenwagen; später durch ein Teamfoto ersetzen -->
