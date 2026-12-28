@@ -138,6 +138,7 @@ nav{position:sticky;top:0;z-index:100;background:#000;color:#fff;}
 .hero-bilder{position:absolute;inset:0;background:var(--lade);}
 .hero-bilder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;}
 .hero-bilder img.on{opacity:1;}
+.hero-bilder .bild-erdbau{object-position:70% 35%;}
 /* Verlauf läuft mit dem Textblock mit, auch wenn die Seite breiter ist als --wrap */
 .hero-bilder::after{--links:max(0px,(100vw - var(--wrap))/2);content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.86),rgba(0,0,0,.7) calc(var(--links) + 395px),transparent calc(var(--links) + 880px));}
 .hero-schild{position:absolute;top:1.5rem;right:var(--gutter);display:flex;align-items:center;gap:.7rem;background:rgba(0,0,0,.72);color:#fff;padding:.45rem .6rem .45rem 1rem;border-radius:999px;font-size:.9rem;font-weight:600;z-index:2;}
@@ -315,6 +316,7 @@ footer a:hover{color:var(--green);}
   /* --foto: so viel Foto bleibt über dem Text frei; auf niedrigen Displays weniger, damit die Buttons noch zu sehen sind */
   #hero{--foto:clamp(10rem,36svh,16rem);height:auto;min-height:0;}
   .hero-bilder::after{background:linear-gradient(transparent calc(var(--foto)*.33),rgba(0,0,0,.72) calc(var(--foto)*.96),rgba(0,0,0,.9));}
+  .hero-bilder .bild-erdbau{object-position:30% 5%;}
   .hero-schild{top:.75rem;right:.75rem;max-width:calc(100% - 1.5rem);font-size:.8rem;line-height:1.35;}
   .hero-inner{height:auto;}
   .hero-block{container-type:inline-size;grid-template-columns:minmax(0,1fr);flex:1;min-width:0;padding:var(--foto) 0 1.7rem;gap:1rem;}
@@ -374,14 +376,17 @@ footer a:hover{color:var(--green);}
 <!-- HERO -->
 <section id="hero" aria-label="Willkommen">
   <div class="hero-bilder" id="hero-bilder">
-    <!-- Bild 1 lädt sofort, 2 und 3 holt das Skript nach. 75vw: am Handy reicht die mittlere Größe -->
+    <!-- Bild 1 lädt sofort, die anderen holt das Skript nach. 75vw: am Handy reicht die mittlere Größe -->
     <picture><source type="image/avif" srcset="muehlenbau/klein/8.avif 600w, muehlenbau/mittel/8.avif 900w, muehlenbau/8.avif 1200w" sizes="(max-width:860px) 75vw, 100vw"/>
       <img class="on" src="muehlenbau/mittel/8.webp" srcset="muehlenbau/klein/8.webp 600w, muehlenbau/mittel/8.webp 900w, muehlenbau/8.webp 1200w" sizes="(max-width:860px) 75vw, 100vw" alt="Restaurierte Mühlenruine in Groß Stavern mit Torbogen und gepflastertem Weg" data-titel="Restaurierung Mühlenruine · Groß&nbsp;Stavern" width="1200" height="1600" style="object-position:center 70%" fetchpriority="high"/></picture>
+    <!-- Erdbau: kein einzelnes Projekt, daher ohne Ort. Eigener Zuschnitt für Handy (hoch) und Computer (quer), damit die Maschinen neben dem Text liegen -->
+    <picture><source media="(max-width:860px)" type="image/avif" data-srcset="erdbau/titel/hoch-600.avif 600w, erdbau/titel/hoch-900.avif 900w" sizes="75vw"/><source media="(max-width:860px)" type="image/webp" data-srcset="erdbau/titel/hoch-600.webp 600w, erdbau/titel/hoch-900.webp 900w" sizes="75vw"/><source type="image/avif" data-srcset="erdbau/titel/quer-1200.avif 1200w, erdbau/titel/quer-1640.avif 1640w" sizes="100vw"/>
+      <img class="bild-erdbau" data-src="erdbau/titel/quer-1200.webp" data-srcset="erdbau/titel/quer-1200.webp 1200w, erdbau/titel/quer-1640.webp 1640w" sizes="100vw" alt="Bagger und Radlader beim Bodenaushub auf einem großen Baufeld" data-titel="Erdbau" width="1640" height="922"/></picture>
     <picture><source type="image/avif" data-srcset="strassenbau/klein/2.avif 600w, strassenbau/mittel/2.avif 900w, strassenbau/2.avif 1200w" sizes="(max-width:860px) 75vw, 100vw"/>
       <img data-src="strassenbau/mittel/2.webp" data-srcset="strassenbau/klein/2.webp 600w, strassenbau/mittel/2.webp 900w, strassenbau/2.webp 1200w" sizes="(max-width:860px) 75vw, 100vw" alt="Neu gepflasterte Straße in der Altstadt von Haselünne" data-titel="Straßenbau · Haselünne" width="1200" height="1600" style="object-position:center 75%"/></picture>
     <picture><source type="image/avif" data-srcset="abbruch/klein/5.avif 600w, abbruch/mittel/5.avif 900w, abbruch/5.avif 1200w" sizes="(max-width:860px) 75vw, 100vw"/>
       <img data-src="abbruch/mittel/5.webp" data-srcset="abbruch/klein/5.webp 600w, abbruch/mittel/5.webp 900w, abbruch/5.webp 1200w" sizes="(max-width:860px) 75vw, 100vw" alt="Bagger mit Sortiergreifer beim Abbruch eines Hauses in Meppen" data-titel="Abbruch · Meppen" width="1200" height="1600" style="object-position:center 50%"/></picture>
-    <div class="hero-schild" aria-hidden="true"><span id="hero-titel">Restaurierung Mühlenruine · Groß&nbsp;Stavern</span><span class="hero-punkte"><i class="on"></i><i></i><i></i></span></div>
+    <div class="hero-schild" aria-hidden="true"><span id="hero-titel">Restaurierung Mühlenruine · Groß&nbsp;Stavern</span><span class="hero-punkte"><i class="on"></i><i></i><i></i><i></i></span></div>
   </div>
   <div class="hero-chips" aria-label="Leistungen">
     <a href="#leistungen">Landschaftsbau</a><a href="#leistungen">Straßenbau</a><a href="#leistungen">Erdbau</a><a href="#leistungen">Abbruch</a>
@@ -723,7 +728,7 @@ matchMedia('(min-width:861px)').addEventListener('change',e=>{ if(e.matches) set
   ['#hero','#kontakt','body>footer'].forEach(q=>io.observe(document.querySelector(q)));
 })();
 
-// ── TITELBILD: wechselt alle 6 Sekunden zwischen den drei Projekten ──
+// ── TITELBILD: wechselt alle 6 Sekunden zum nächsten Foto ──
 (function(){
   const bilder=[...document.querySelectorAll('#hero-bilder img')];
   const titel=document.getElementById('hero-titel');
