@@ -133,11 +133,13 @@ nav{position:sticky;top:0;z-index:100;background:#000;color:#fff;}
 .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-9px) rotate(-45deg);}
 .mobile-menu{display:none;}
 
-/* ── HERO ── */
+/* ── HERO ── Logo und Spruch stehen direkt auf dem Foto, ein Verlauf dunkelt es dahinter ab */
 #hero{position:relative;padding:0;background:var(--ink);height:min(78svh,720px);min-height:520px;overflow:hidden;}
 .hero-bilder{position:absolute;inset:0;background:var(--lade);}
 .hero-bilder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;}
 .hero-bilder img.on{opacity:1;}
+/* Verlauf läuft mit dem Textblock mit, auch wenn die Seite breiter ist als --wrap */
+.hero-bilder::after{--links:max(0px,(100vw - var(--wrap))/2);content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.86),rgba(0,0,0,.7) calc(var(--links) + 395px),transparent calc(var(--links) + 880px));}
 .hero-schild{position:absolute;top:1.5rem;right:var(--gutter);display:flex;align-items:center;gap:.7rem;background:rgba(0,0,0,.72);color:#fff;padding:.45rem .6rem .45rem 1rem;border-radius:999px;font-size:.9rem;font-weight:600;z-index:2;}
 .hero-punkte{display:flex;gap:.35rem;}
 .hero-punkte i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);}
@@ -146,10 +148,11 @@ nav{position:sticky;top:0;z-index:100;background:#000;color:#fff;}
 .hero-chips a{background:rgba(255,255,255,.94);color:#000;text-decoration:none;font-weight:600;font-size:.88rem;padding:.45rem .9rem;border-radius:999px;}
 .hero-chips a:hover{background:var(--green);}
 .hero-inner{position:relative;pointer-events:none;height:100%;max-width:var(--wrap);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter);display:flex;align-items:flex-end;}
-.hero-block{pointer-events:auto;background:var(--ink);color:#fff;width:min(560px,52%);padding:2.6rem 2.6rem 2.4rem;display:grid;gap:1.1rem;z-index:2;}
+.hero-block{pointer-events:auto;color:#fff;padding:2.6rem 0 2.4rem;display:grid;justify-items:start;gap:1.3rem;z-index:2;}
 .hero-block .eyebrow{color:var(--green);}
-.hero-block h1{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,4.6vw,3.7rem);line-height:.98;letter-spacing:-.01em;}
-.hero-block p{color:#c9cac5;font-size:1.08rem;max-width:40ch;}
+.hero-logo{width:150px;height:auto;}
+.hero-block h1{font-family:var(--brand);font-weight:400;font-size:57px;line-height:1.02;letter-spacing:.02em;}
+.hero-block h1 span{display:block;}
 .nw{white-space:nowrap;}
 .hero-btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.3rem;}
 
@@ -280,7 +283,6 @@ footer a:hover{color:var(--green);}
   .leistungen-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
   .projekte-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
   .slider-wrap{aspect-ratio:4/5;}
-  .hero-block{width:min(560px,70%);}
   .hero-chips{display:none;}
 }
 
@@ -308,14 +310,16 @@ footer a:hover{color:var(--green);}
   #schnellkontakt .btn{padding-inline:.5rem;}
   body.menu-offen #schnellkontakt{visibility:hidden;}
 
-  #hero{height:auto;min-height:0;overflow:visible;background:var(--stone);}
-  .hero-bilder{position:relative;height:min(58svh,440px);}
-  .hero-schild{top:auto;bottom:4.2rem;right:.75rem;font-size:.8rem;}
-  .hero-inner{padding:0 .75rem;display:block;height:auto;}
-  .hero-block{width:auto;margin-top:-3.2rem;position:relative;padding:1.6rem 1.4rem 1.7rem;gap:.85rem;}
-  .hero-block h1{font-size:clamp(2.1rem,9.5vw,2.8rem);}
-  .hero-block p{font-size:1rem;}
-  .hero-btns .btn{flex:1 1 auto;}
+  /* --foto: so viel Foto bleibt über dem Text frei; auf niedrigen Displays weniger, damit die Buttons noch zu sehen sind */
+  #hero{--foto:clamp(10rem,36svh,16rem);height:auto;min-height:0;}
+  .hero-bilder::after{background:linear-gradient(transparent calc(var(--foto)*.33),rgba(0,0,0,.72) calc(var(--foto)*.96),rgba(0,0,0,.9));}
+  .hero-schild{top:.75rem;right:.75rem;font-size:.8rem;}
+  .hero-inner{height:auto;}
+  .hero-block{flex:1;min-width:0;padding:var(--foto) 0 1.7rem;gap:1rem;}
+  .hero-logo{width:112px;}
+  .hero-block h1{font-size:clamp(24px,9.3vw,44px);}
+  .hero-btns{gap:.6rem;width:100%;max-width:28rem;}
+  .hero-btns .btn{flex:1 1 auto;padding-inline:.7rem;}
   .ueber-grid,.kontakt-grid{grid-template-columns:1fr;gap:2rem;}
   .ueber-bild{order:-1;}
   .form{padding:1.3rem;}
@@ -382,8 +386,8 @@ footer a:hover{color:var(--green);}
   <div class="hero-inner">
     <div class="hero-block">
       <span class="eyebrow">Klein Berssen · Emsland · seit 2020</span>
-      <h1><span class="nw">Wir gestalten.</span> <span class="nw">Wir bauen.</span> <span class="nw">Wir bewegen.</span></h1>
-      <p>JFB Landschaftsbau steht für handwerkliche Qualität und zuverlässige Ausführung – von der Gartengestaltung bis zum Straßen- und Tiefbau.</p>
+      <img class="hero-logo" src="icons/logo-frei.webp" alt="" width="300" height="356"/>
+      <h1><span class="nw">Mehr als nur</span> <span class="nw">Landschaftsbau</span></h1>
       <div class="hero-btns">
         <a href="#kontakt" class="btn btn-green">Projekt anfragen</a>
         <a href="#projekte" class="btn btn-line">Unsere Arbeiten</a>
